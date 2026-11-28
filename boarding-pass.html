@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boarding Pass — SkyBook</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    @media print {
+      .navbar, footer, .no-print { display: none !important; }
+      .boarding-pass-card { box-shadow: none; border: 2px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR CONTAINER -->
+  <div id="app-navbar" class="no-print"></div>
+
+  <div class="main-wrapper">
+    <div class="container" style="padding:2.5rem 1.5rem;">
+      <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+        <div>
+          <a href="booking-history.html" style="color:var(--text-muted); font-size:0.875rem; display:inline-flex; align-items:center; gap:0.4rem; margin-bottom:0.5rem;">
+            <i class="fas fa-arrow-left"></i> Back to My Trips
+          </a>
+          <h1 style="font-size:1.75rem;">Digital Boarding Pass</h1>
+          <p>Present this at airport security checkpoints and boarding gate.</p>
+        </div>
+        <button class="btn btn-outline" style="color:var(--primary-navy); border-color:var(--border-color);" onclick="window.print()">
+          <i class="fas fa-print"></i> Print All Passes
+        </button>
+      </div>
+
+      <div id="boarding-pass-area">
+        <!-- Populated by boarding.js -->
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/boarding.js"></script>
+</body>
+</html>

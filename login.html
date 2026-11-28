@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — SkyBook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body style="background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-navy) 60%, var(--primary-light) 100%); min-height:100vh; display:flex; align-items:center; justify-content:center;">
+
+  <div style="width:100%; max-width:480px; padding:1.5rem;">
+
+    <!-- Logo -->
+    <div style="text-align:center; margin-bottom:2.5rem;">
+      <a href="index.html" class="brand-logo" style="justify-content:center; font-size:1.75rem;">
+        <i class="fas fa-paper-plane"></i> SkyBook
+      </a>
+      <p style="color:#94a3b8; margin-top:0.5rem; font-size:0.9rem;">Smart Airline Reservation Platform</p>
+    </div>
+
+    <!-- Login Card -->
+    <div style="background:#ffffff; border-radius:var(--radius-lg); padding:2.5rem; box-shadow:0 25px 50px rgba(0,0,0,0.3);">
+      <h2 style="text-align:center; margin-bottom:0.5rem; color:var(--primary-navy);">Welcome Back</h2>
+      <p style="text-align:center; color:var(--text-muted); margin-bottom:2rem; font-size:0.9rem;">Sign in to access your bookings and travel dashboard.</p>
+
+      <form onsubmit="Auth.handleLogin(event)">
+        <div class="form-group" style="margin-bottom:1.25rem;">
+          <label class="form-label">Email Address</label>
+          <div style="position:relative;">
+            <input type="email" id="login-email" class="form-control" style="padding-left:2.75rem;" placeholder="user@skybook.com" value="user@skybook.com" required>
+            <i class="fas fa-envelope" style="position:absolute; left:0.9rem; top:50%; transform:translateY(-50%); color:var(--text-muted);"></i>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:1.5rem;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
+            <label class="form-label">Password</label>
+            <a href="#" style="font-size:0.8rem; color:var(--sky-blue);" onclick="Utils.showToast('Password reset link sent to demo email.', 'info'); return false;">Forgot password?</a>
+          </div>
+          <div style="position:relative;">
+            <input type="password" id="login-password" class="form-control" style="padding-left:2.75rem; padding-right:2.75rem;" placeholder="••••••••" value="User@123" required>
+            <i class="fas fa-lock" style="position:absolute; left:0.9rem; top:50%; transform:translateY(-50%); color:var(--text-muted);"></i>
+            <button type="button" style="position:absolute; right:0.9rem; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--text-muted); cursor:pointer;" onclick="this.previousElementSibling.type==='password'?(this.previousElementSibling.type='text',this.className='fas fa-eye-slash'):(this.previousElementSibling.type='password',this.className='fas fa-eye')">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="login-submit-btn">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+      </form>
+
+      <!-- Demo Credentials -->
+      <div style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:var(--radius-md); padding:1rem; margin-top:1.5rem;">
+        <small style="color:var(--primary-navy); font-weight:700; display:block; margin-bottom:0.5rem;"><i class="fas fa-info-circle" style="color:var(--sky-blue);"></i> Demo Credentials</small>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+          <button class="btn btn-outline btn-sm" style="color:var(--sky-blue); border-color:var(--sky-blue);" onclick="document.getElementById('login-email').value='user@skybook.com'; document.getElementById('login-password').value='User@123';">
+            <i class="fas fa-user"></i> Passenger Login
+          </button>
+          <button class="btn btn-outline btn-sm" style="color:var(--accent-gold); border-color:var(--accent-gold);" onclick="document.getElementById('login-email').value='admin@skybook.com'; document.getElementById('login-password').value='Admin@123';">
+            <i class="fas fa-shield-alt"></i> Admin Login
+          </button>
+        </div>
+      </div>
+
+      <p style="text-align:center; margin-top:1.5rem; font-size:0.9rem; color:var(--text-muted);">
+        Don't have an account? <a href="register.html" style="font-weight:700;">Create Account</a>
+      </p>
+    </div>
+
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/components.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — SkyBook</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <!-- NAVBAR CONTAINER -->
+  <div id="app-navbar"></div>
+  <div class="main-wrapper">
+    <div class="container" style="padding:2.5rem 1.5rem; max-width:900px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+        <div>
+          <h1>Travel Notifications</h1>
+          <p id="unread-count-badge" style="color:var(--sky-blue); font-weight:600; margin:0;"></p>
+        </div>
+        <button class="btn btn-outline btn-sm" style="color:var(--primary-navy); border-color:var(--border-color);" onclick="Notifications.init()">
+          <i class="fas fa-sync-alt"></i> Refresh
+        </button>
+      </div>
+      <div id="notifications-list"></div>
+    </div>
+  </div>
+  <div id="toast-container"></div>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/notifications.js"></script>
+</body>
+</html>

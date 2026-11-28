@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Flights — SkyBook</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- NAVBAR CONTAINER -->
+  <div id="app-navbar"></div>
+
+  <!-- Search Bar (Compact) -->
+  <div style="background:var(--primary-navy); padding:1.25rem 0; border-bottom:1px solid rgba(255,255,255,0.1);">
+    <div class="container">
+      <form onsubmit="Home.handleSearch(event)" style="display:grid; grid-template-columns:1.2fr auto 1.2fr 1fr 1fr 1fr auto; gap:0.75rem; align-items:flex-end;">
+        <div class="form-group">
+          <label class="form-label" style="color:#94a3b8;">From</label>
+          <input type="text" id="search-from" class="form-control" placeholder="Origin city" autocomplete="off">
+          <div class="autocomplete-dropdown" id="from-dropdown"></div>
+        </div>
+        <div style="display:flex;align-items:flex-end;padding-bottom:2px;">
+          <button type="button" class="swap-btn" onclick="Home.swapAirports()"><i class="fas fa-exchange-alt"></i></button>
+        </div>
+        <div class="form-group">
+          <label class="form-label" style="color:#94a3b8;">To</label>
+          <input type="text" id="search-to" class="form-control" placeholder="Destination city" autocomplete="off">
+          <div class="autocomplete-dropdown" id="to-dropdown"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" style="color:#94a3b8;">Date</label>
+          <input type="date" id="search-departure" class="form-control">
+        </div>
+        <div class="form-group">
+          <label class="form-label" style="color:#94a3b8;">Passengers</label>
+          <select id="search-passengers" class="form-control">
+            <option value="1">1 Passenger</option>
+            <option value="2">2 Passengers</option>
+            <option value="3">3 Passengers</option>
+            <option value="4">4 Passengers</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" style="color:#94a3b8;">Class</label>
+          <select id="search-class" class="form-control">
+            <option value="ECONOMY">Economy</option>
+            <option value="BUSINESS">Business</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:flex-end;">
+          <button type="submit" class="btn btn-primary" style="height:46px;white-space:nowrap;"><i class="fas fa-search"></i> Search</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="main-wrapper">
+    <div class="container">
+      <div class="flights-layout">
+
+        <!-- FILTER SIDEBAR -->
+        <aside class="filter-sidebar">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
+            <h4>Filter Results</h4>
+            <button class="btn btn-sm" style="color:var(--sky-blue); background:none; border:none; cursor:pointer; font-weight:600;" onclick="Flights.resetFilters()">Reset All</button>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-title">Sort By</div>
+            <select id="sort-by-select" class="form-control" style="font-size:0.875rem;" onchange="Flights.applyFilters()">
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="score_desc">Best Suitability Score</option>
+              <option value="rating_desc">Highest Rating</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-title">Price Range</div>
+            <input type="range" id="price-range-slider" min="1000" max="100000" value="100000" step="500" style="width:100%; accent-color:var(--sky-blue);" oninput="document.getElementById('price-range-val').textContent='₹'+parseInt(this.value).toLocaleString(); Flights.applyFilters()">
+            <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted); margin-top:4px;">
+              <span>₹1,000</span>
+              <span id="price-range-val">₹1,00,000</span>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-title">Stops</div>
+            <div id="stops-filter-list">
+              <label class="filter-checkbox-item">
+                <span><input type="checkbox" value="0" onchange="Flights.applyFilters()"> Non-stop</span>
+              </label>
+              <label class="filter-checkbox-item">
+                <span><input type="checkbox" value="1" onchange="Flights.applyFilters()"> 1 Stop</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-title">Airlines</div>
+            <div id="airline-filter-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-title">Departure Time</div>
+            <div>
+              <label class="filter-checkbox-item"><span><input type="checkbox" onchange="Flights.applyFilters()"> Early Morning (00-06)</span></label>
+              <label class="filter-checkbox-item"><span><input type="checkbox" onchange="Flights.applyFilters()"> Morning (06-12)</span></label>
+              <label class="filter-checkbox-item"><span><input type="checkbox" onchange="Flights.applyFilters()"> Afternoon (12-18)</span></label>
+              <label class="filter-checkbox-item"><span><input type="checkbox" onchange="Flights.applyFilters()"> Evening (18-24)</span></label>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RESULTS COLUMN -->
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+            <div>
+              <h2 style="font-size:1.35rem;" id="search-route-summary">Available Flights</h2>
+              <p id="results-count" style="font-size:0.9rem;"></p>
+            </div>
+          </div>
+
+          <div id="flight-results-container">
+            <!-- Populated by flights.js -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/flights.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Pre-fill search bar from URL params
+      const from = Utils.getParam('from');
+      const to = Utils.getParam('to');
+      if (from) document.getElementById('search-from').value = from;
+      if (to) document.getElementById('search-to').value = to;
+    });
+  </script>
+</body>
+</html>

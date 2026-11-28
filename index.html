@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyBook — Smart Airline Reservation & Passenger Assistance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- NAVBAR CONTAINER -->
+  <div id="app-navbar"></div>
+
+  <div class="main-wrapper">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-tagline">
+            <i class="fas fa-shield-alt"></i>
+            Smart Booking · Intelligent Seat Allocation · Secure Payments
+          </div>
+          <h1 class="hero-title">Book Smarter.<br>Travel Better.</h1>
+          <p class="hero-subtitle">AI-powered flight recommendations, real-time fare predictions, group seat allocation, and digital boarding passes — all in one platform.</p>
+        </div>
+
+        <!-- SEARCH WIDGET -->
+        <div class="search-widget-card">
+          <div class="trip-type-tabs">
+            <label class="trip-type-label active">
+              <input type="radio" name="trip-type" value="one-way" checked> One Way
+            </label>
+            <label class="trip-type-label">
+              <input type="radio" name="trip-type" value="round-trip"> Round Trip
+            </label>
+            <label class="trip-type-label">
+              <input type="radio" name="trip-type" value="multi-city"> Multi City
+            </label>
+          </div>
+
+          <form onsubmit="Home.handleSearch(event)">
+            <div class="search-form-grid">
+              <div class="form-group">
+                <label class="form-label"><i class="fas fa-plane-departure"></i> From</label>
+                <input type="text" id="search-from" class="form-control" placeholder="City or Airport" autocomplete="off" required>
+                <div class="autocomplete-dropdown" id="from-dropdown"></div>
+              </div>
+
+              <div style="display:flex; align-items:flex-end; padding-bottom:2px;">
+                <button type="button" class="swap-btn" onclick="Home.swapAirports()" title="Swap Airports">
+                  <i class="fas fa-exchange-alt"></i>
+                </button>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label"><i class="fas fa-plane-arrival"></i> To</label>
+                <input type="text" id="search-to" class="form-control" placeholder="City or Airport" autocomplete="off" required>
+                <div class="autocomplete-dropdown" id="to-dropdown"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label"><i class="fas fa-calendar-alt"></i> Departure</label>
+                <input type="date" id="search-departure" class="form-control" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label"><i class="fas fa-calendar-alt"></i> Return</label>
+                <input type="date" id="search-return" class="form-control">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label"><i class="fas fa-user-friends"></i> Passengers</label>
+                <select id="search-passengers" class="form-control">
+                  <option value="1">1 Passenger</option>
+                  <option value="2">2 Passengers</option>
+                  <option value="3">3 Passengers</option>
+                  <option value="4">4 Passengers</option>
+                  <option value="5">5 Passengers</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" style="opacity:0;">Search</label>
+                <button type="submit" class="btn btn-primary btn-block" style="height:46px;">
+                  <i class="fas fa-search"></i> Search Flights
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SPACER for search card overlap -->
+    <div style="height:4rem; background:var(--bg-main);"></div>
+
+    <!-- POPULAR DESTINATIONS -->
+    <section style="padding:2rem 0 4rem 0; background:var(--bg-main);">
+      <div class="container">
+        <div class="section-title-wrap">
+          <h2 class="section-title">Popular Destinations</h2>
+          <p class="section-subtitle">Explore top travel routes with the best fares, curated by our AI recommendation engine.</p>
+        </div>
+        <div class="cards-grid-4" id="popular-destinations-grid">
+          <!-- Populated by home.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section style="padding:4rem 0; background:#fff; border-top:1px solid var(--border-color);">
+      <div class="container">
+        <div class="section-title-wrap">
+          <h2 class="section-title">Why Choose SkyBook?</h2>
+          <p class="section-subtitle">A new generation airline booking platform built for modern travelers.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-box">
+            <div class="feature-icon-wrap"><i class="fas fa-brain"></i></div>
+            <h4 class="feature-title">AI Flight Recommendations</h4>
+            <p>Multi-criteria suitability scoring algorithms rank flights based on price, comfort, rating, and your personal travel history.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-wrap"><i class="fas fa-chair"></i></div>
+            <h4 class="feature-title">Smart Seat Allocation</h4>
+            <p>Family seat allocation algorithm uses Manhattan-distance heuristics to find contiguous block seats for group travelers.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-wrap"><i class="fas fa-chart-line"></i></div>
+            <h4 class="feature-title">Fare Prediction Engine</h4>
+            <p>Historical deviation analysis classifies fare trends as rising, falling, or stable — helping you book at the optimal moment.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-wrap"><i class="fas fa-qrcode"></i></div>
+            <h4 class="feature-title">Digital Boarding Passes</h4>
+            <p>QR code-embedded PDF boarding passes generated with ZXing and OpenPDF, scannable at airport security checkpoints.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-wrap"><i class="fas fa-shield-alt"></i></div>
+            <h4 class="feature-title">Anomaly Detection Security</h4>
+            <p>Rule-based velocity and fraud guard engine monitors suspicious booking patterns and notifies administrators in real-time.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-wrap"><i class="fas fa-exchange-alt"></i></div>
+            <h4 class="feature-title">Smart Rebooking Engine</h4>
+            <p>Instantly find the best available alternative flights when cancellations or delays occur, with fair refund policy calculation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3><i class="fas fa-paper-plane" style="color:var(--accent-cyan);"></i> SkyBook</h3>
+          <p>Smart Airline Reservation & Passenger Assistance Platform. Built with Spring Boot, React-free Vanilla ES6+, and intelligent algorithms for modern air travel.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Book</h4>
+          <ul>
+            <li><a href="/flights.html">Search Flights</a></li>
+            <li><a href="/compare.html">Compare Flights</a></li>
+            <li><a href="/booking-history.html">My Bookings</a></li>
+            <li><a href="/rebooking.html">Rebooking</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Assistance</h4>
+          <ul>
+            <li><a href="/notifications.html">Travel Alerts</a></li>
+            <li><a href="/lost-found.html">Lost & Found</a></li>
+            <li><a href="/verify-boarding.html">Verify Boarding</a></li>
+            <li><a href="/boarding-pass.html">Boarding Pass</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="/login.html">Login</a></li>
+            <li><a href="/register.html">Register</a></li>
+            <li><a href="/profile.html">My Profile</a></li>
+            <li><a href="/travel-dashboard.html">Travel Analytics</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>About</h4>
+          <ul>
+            <li><a href="#">Technology Stack</a></li>
+            <li><a href="#">API Documentation</a></li>
+            <li><a href="#">Architecture</a></li>
+            <li><a href="#">Security Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SkyBook Platform. Academic Full-Stack Project.</span>
+        <div style="display:flex; gap:1rem;">
+          <span><i class="fas fa-lock" style="color:var(--accent-cyan);"></i> BCrypt Secured</span>
+          <span><i class="fas fa-database" style="color:var(--accent-cyan);"></i> MySQL 8+</span>
+          <span><i class="fab fa-java" style="color:var(--accent-cyan);"></i> Spring Boot 3.2</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/home.js"></script>
+  <script>
+    document.getElementById('mobile-nav-toggle').addEventListener('click', () => {
+      document.getElementById('nav-links-menu').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

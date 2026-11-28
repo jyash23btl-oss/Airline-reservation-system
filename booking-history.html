@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Trips — SkyBook</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="brand-logo"><i class="fas fa-paper-plane"></i> SkyBook</a>
+      <ul class="nav-links" id="nav-links-menu">
+        <li><a href="/index.html" class="nav-link">Home</a></li>
+        <li><a href="/flights.html" class="nav-link">Flights</a></li>
+        <li><a href="/booking-history.html" class="nav-link active">My Trips</a></li>
+        <li><a href="/notifications.html" class="nav-link">Alerts</a></li>
+      </ul>
+      <div class="nav-actions" id="nav-auth-actions"></div>
+    </div>
+  </nav>
+
+  <div class="main-wrapper">
+    <div class="container" style="padding:2.5rem 1.5rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+        <div>
+          <h1 style="font-size:1.75rem;">My Booking History</h1>
+          <p>All your past and upcoming reservations.</p>
+        </div>
+        <a href="flights.html" class="btn btn-primary"><i class="fas fa-plus"></i> New Booking</a>
+      </div>
+
+      <!-- Tab Filter -->
+      <div style="display:flex; gap:0.75rem; margin-bottom:2rem; flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" id="tab-all" onclick="BookingHistory.loadByStatus('all', this)">All Bookings</button>
+        <button class="btn btn-outline btn-sm" style="color:var(--primary-navy); border-color:var(--border-color);" id="tab-upcoming" onclick="BookingHistory.loadByStatus('upcoming', this)">Upcoming</button>
+        <button class="btn btn-outline btn-sm" style="color:var(--primary-navy); border-color:var(--border-color);" id="tab-completed" onclick="BookingHistory.loadByStatus('completed', this)">Completed</button>
+        <button class="btn btn-outline btn-sm" style="color:var(--primary-navy); border-color:var(--border-color);" id="tab-cancelled" onclick="BookingHistory.loadByStatus('cancelled', this)">Cancelled</button>
+      </div>
+
+      <div id="bookings-list"></div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    const BookingHistory = {
+      allBookings: [],
+
+      async init() {
+        Utils.showLoader('bookings-list', 'Loading your travel history...');
+        try {
+          this.allBookings = await Api.get('/bookings/user') || [];
+        } catch (e) {
+          this.allBookings = this.getMockBookings();
+        }
+        this.render(this.allBookings);
+      },
+
+      getMockBookings() {
+        return [
+          { id: 1, bookingReference: 'SKY-2026-000101', flightNumber: 'SK-101', airline: 'SkyLink Airways', from: 'Chennai (MAA)', to: 'Mumbai (BOM)', departureTime: '2026-08-21T08:00:00', arrivalTime: '2026-08-21T10:35:00', classType: 'ECONOMY', passengers: 1, totalAmount: 5424, status: 'CONFIRMED', seatNumber: '12A' },
+          { id: 2, bookingReference: 'SKY-2026-000088', flightNumber: 'AI-542', airline: 'Air India', from: 'Delhi (DEL)', to: 'Dubai (DXB)', departureTime: '2026-07-15T02:00:00', arrivalTime: '2026-07-15T05:45:00', classType: 'BUSINESS', passengers: 2, totalAmount: 29680, status: 'COMPLETED', seatNumber: '2A' }
+        ];
+      },
+
+      loadByStatus(status, btn) {
+        document.querySelectorAll('[id^="tab-"]').forEach(b => {
+          b.className = 'btn btn-outline btn-sm';
+          b.style.color = 'var(--primary-navy)';
+          b.style.borderColor = 'var(--border-color)';
+        });
+        btn.className = 'btn btn-primary btn-sm';
+        btn.style.color = '';
+        btn.style.borderColor = '';
+
+        if (status === 'all') return this.render(this.allBookings);
+        const filtered = this.allBookings.filter(b => b.status.toLowerCase() === status.toLowerCase() || (status === 'upcoming' && new Date(b.departureTime) > new Date()));
+        this.render(filtered);
+      },
+
+      render(bookings) {
+        const el = document.getElementById('bookings-list');
+        if (!bookings.length) {
+          el.innerHTML = '<div style="text-align:center; padding:3rem; background:#fff; border-radius:var(--radius-lg); border:1px solid var(--border-color);"><i class="fas fa-ticket-alt" style="font-size:2.5rem; color:var(--text-muted);"></i><p style="margin-top:1rem;">No bookings in this category.</p><a href="flights.html" class="btn btn-primary btn-sm" style="margin-top:1rem;">Search Flights</a></div>';
+          return;
+        }
+        el.innerHTML = bookings.map(b => `
+          <div style="background:#fff; border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:1.5rem; margin-bottom:1.25rem; display:grid; grid-template-columns:1fr auto; gap:1.5rem; align-items:center; box-shadow:var(--shadow-sm);">
+            <div>
+              <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+                <span style="font-weight:700; color:var(--sky-blue); font-size:0.9rem; font-family:monospace;">${b.bookingReference}</span>
+                <span class="badge ${b.status === 'CONFIRMED' ? 'badge-info' : b.status === 'COMPLETED' ? 'badge-success' : 'badge-danger'}">${b.status}</span>
+                <span class="badge badge-info" style="font-size:0.7rem;">${b.classType}</span>
+              </div>
+              <h3 style="margin-bottom:0.35rem;">${b.airline} • ${b.flightNumber}</h3>
+              <div style="display:flex; align-items:center; gap:1.5rem; font-size:0.9rem; color:var(--text-muted); margin-bottom:0.5rem;">
+                <span><strong style="color:var(--primary-navy);">${b.from}</strong></span>
+                <span>→</span>
+                <span><strong style="color:var(--primary-navy);">${b.to}</strong></span>
+              </div>
+              <div style="display:flex; gap:1.5rem; font-size:0.8rem; color:var(--text-muted);">
+                <span><i class="fas fa-calendar-alt"></i> ${Utils.formatDate(b.departureTime)} at ${Utils.formatTime(b.departureTime)}</span>
+                <span><i class="fas fa-chair"></i> Seat ${b.seatNumber}</span>
+                <span><i class="fas fa-users"></i> ${b.passengers} Passenger(s)</span>
+              </div>
+            </div>
+            <div style="text-align:right; display:flex; flex-direction:column; gap:0.5rem; align-items:flex-end;">
+              <div style="font-size:1.35rem; font-weight:800; color:var(--primary-navy);">${Utils.formatCurrency(b.totalAmount)}</div>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap; justify-content:flex-end;">
+                <a href="boarding-pass.html?bookingId=${b.id}" class="btn btn-primary btn-sm"><i class="fas fa-qrcode"></i> Boarding Pass</a>
+                ${b.status === 'CONFIRMED' ? `<a href="rebooking.html?bookingId=${b.id}" class="btn btn-outline btn-sm" style="color:var(--primary-navy); border-color:var(--border-color);">Rebook</a>` : ''}
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = Api.getUser();
+      if (!user) { window.location.href = 'login.html'; return; }
+      BookingHistory.init();
+    });
+  </script>
+</body>
+</html>

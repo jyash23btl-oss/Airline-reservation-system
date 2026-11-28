@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Flight — SkyBook</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- NAVBAR CONTAINER -->
+  <div id="app-navbar"></div>
+
+  <div class="main-wrapper">
+    <div class="container" style="padding:2rem 1.5rem;">
+
+      <!-- Booking Stepper -->
+      <div style="position:relative;">
+        <div class="stepper-line"></div>
+        <div class="booking-stepper">
+          <div class="step-item active" id="step-indicator-1">
+            <div class="step-bubble">1</div>
+            <span class="step-title">Class</span>
+          </div>
+          <div class="step-item" id="step-indicator-2">
+            <div class="step-bubble">2</div>
+            <span class="step-title">Passengers</span>
+          </div>
+          <div class="step-item" id="step-indicator-3">
+            <div class="step-bubble">3</div>
+            <span class="step-title">Preferences</span>
+          </div>
+          <div class="step-item" id="step-indicator-4">
+            <div class="step-bubble">4</div>
+            <span class="step-title">Seats</span>
+          </div>
+          <div class="step-item" id="step-indicator-5">
+            <div class="step-bubble">5</div>
+            <span class="step-title">Baggage</span>
+          </div>
+          <div class="step-item" id="step-indicator-6">
+            <div class="step-bubble">6</div>
+            <span class="step-title">Offers</span>
+          </div>
+          <div class="step-item" id="step-indicator-7">
+            <div class="step-bubble">7</div>
+            <span class="step-title">Review</span>
+          </div>
+          <div class="step-item" id="step-indicator-8">
+            <div class="step-bubble">8</div>
+            <span class="step-title">Payment</span>
+          </div>
+          <div class="step-item" id="step-indicator-9">
+            <div class="step-bubble"><i class="fas fa-check" style="font-size:0.8rem;"></i></div>
+            <span class="step-title">Done</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Booking Content Area -->
+      <div id="booking-content-area" style="min-height:400px;"></div>
+
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/seats.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

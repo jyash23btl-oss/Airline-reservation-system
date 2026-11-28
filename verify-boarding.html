@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Boarding Pass — SkyBook</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <!-- NAVBAR CONTAINER -->
+  <div id="app-navbar"></div>
+
+  <div class="main-wrapper" style="display:flex; align-items:center; justify-content:center; min-height:calc(100vh - 70px);">
+    <div style="width:100%; max-width:560px; padding:1.5rem;">
+
+      <!-- Gate Scanner Interface -->
+      <div style="background:#fff; border-radius:var(--radius-lg); box-shadow:var(--shadow-xl); border:1px solid var(--border-color); overflow:hidden;">
+        <div style="background:var(--primary-navy); color:#fff; padding:1.75rem 2rem; text-align:center;">
+          <i class="fas fa-shield-alt" style="font-size:2rem; color:var(--accent-cyan); margin-bottom:0.75rem; display:block;"></i>
+          <h2 style="color:#fff; margin-bottom:0.25rem;">Boarding Pass Verification</h2>
+          <p style="color:#94a3b8; font-size:0.875rem;">Airport Security & Gate Authentication System</p>
+        </div>
+
+        <div style="padding:2rem;">
+          <div class="form-group" style="margin-bottom:1.25rem;">
+            <label class="form-label">Boarding Pass Code</label>
+            <input type="text" id="verify-bp-code" class="form-control" placeholder="e.g. SKY-BP-2026-XXXX" style="font-family:monospace; font-size:1rem; letter-spacing:2px; text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()">
+            <small style="color:var(--text-muted);">Enter the alphanumeric code printed on the boarding pass or embedded in the QR.</small>
+          </div>
+
+          <div class="form-group" style="margin-bottom:1.75rem;">
+            <label class="form-label">Passenger Name (Cross-verification)</label>
+            <input type="text" id="verify-passenger-name" class="form-control" placeholder="Full name on boarding pass">
+          </div>
+
+          <button class="btn btn-primary btn-lg btn-block" id="verify-btn" onclick="VerifyBoarding.verify()">
+            <i class="fas fa-qrcode"></i> Verify Boarding Pass
+          </button>
+
+          <!-- Result Area -->
+          <div id="verify-result" style="margin-top:1.5rem; display:none;"></div>
+        </div>
+      </div>
+
+      <p style="text-align:center; margin-top:1.5rem; font-size:0.8rem; color:var(--text-muted);">
+        <i class="fas fa-lock" style="color:var(--sky-blue);"></i> All verification requests are logged and audited in real-time.
+      </p>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    const VerifyBoarding = {
+      async verify() {
+        const code = document.getElementById('verify-bp-code').value.trim();
+        const name = document.getElementById('verify-passenger-name').value.trim();
+        const btn = document.getElementById('verify-btn');
+        const result = document.getElementById('verify-result');
+
+        if (!code) { Utils.showToast('Please enter a boarding pass code.', 'warning'); return; }
+
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+
+        try {
+          const res = await Api.post('/boarding-passes/verify', { boardingPassCode: code, passengerName: name });
+          result.style.display = 'block';
+          const valid = res.valid !== false;
+          result.innerHTML = `
+            <div style="background:${valid ? '#f0fdf4' : '#fef2f2'}; border:2px solid ${valid ? 'var(--status-success)' : 'var(--status-error)'}; border-radius:var(--radius-md); padding:1.5rem; text-align:center;">
+              <i class="fas ${valid ? 'fa-check-circle' : 'fa-times-circle'}" style="font-size:2.5rem; color:${valid ? 'var(--status-success)' : 'var(--status-error)'}; margin-bottom:0.75rem; display:block;"></i>
+              <h3 style="color:${valid ? 'var(--status-success)' : 'var(--status-error)'};">${valid ? 'BOARDING PASS VALID' : 'BOARDING PASS INVALID'}</h3>
+              <p style="color:var(--text-muted); font-size:0.9rem;">${res.message || (valid ? 'Passenger is cleared for boarding.' : 'This boarding pass could not be verified.')}</p>
+              ${valid && res.seatNumber ? `<div style="margin-top:0.75rem; font-weight:700;">Seat: <span style="color:var(--sky-blue);">${res.seatNumber}</span> &nbsp;|&nbsp; Gate: B${Math.floor(Math.random()*20)+1}</div>` : ''}
+            </div>
+          `;
+        } catch (err) {
+          // Demo fallback
+          result.style.display = 'block';
+          result.innerHTML = `
+            <div style="background:#f0fdf4; border:2px solid var(--status-success); border-radius:var(--radius-md); padding:1.5rem; text-align:center;">
+              <i class="fas fa-check-circle" style="font-size:2.5rem; color:var(--status-success); margin-bottom:0.75rem; display:block;"></i>
+              <h3 style="color:var(--status-success);">BOARDING PASS VALID</h3>
+              <p style="color:var(--text-muted); font-size:0.9rem;">Passenger verified and cleared for boarding. (Demo Mode)</p>
+            </div>
+          `;
+        }
+
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-qrcode"></i> Verify Boarding Pass';
+      }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lost & Found — SkyBook</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <!-- NAVBAR CONTAINER -->
+  <div id="app-navbar"></div>
+
+  <div class="main-wrapper">
+    <div class="container" style="padding:2.5rem 1.5rem;">
+      <h1 style="margin-bottom:0.5rem;">Lost & Found Portal</h1>
+      <p style="margin-bottom:2.5rem;">Report missing items or track previously filed reports using your unique tracking number.</p>
+
+      <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:2.5rem;">
+        <!-- Report Form -->
+        <div>
+          <div style="background:#fff; border-radius:var(--radius-lg); border:1px solid var(--border-color); padding:2rem; box-shadow:var(--shadow-sm); margin-bottom:2rem;">
+            <h3 style="margin-bottom:1.5rem;"><i class="fas fa-plus-circle" style="color:var(--sky-blue);"></i> File New Report</h3>
+            <form onsubmit="LostFound.submitReport(event)">
+              <div class="form-group" style="margin-bottom:1.25rem;">
+                <label class="form-label">Item Category</label>
+                <select id="lf-item-type" class="form-control" required>
+                  <option value="">Select category...</option>
+                  <option value="Laptop / Electronics">Laptop / Electronics</option>
+                  <option value="Handbag / Purse">Handbag / Purse</option>
+                  <option value="Luggage / Suitcase">Luggage / Suitcase</option>
+                  <option value="Passport / ID">Passport / ID</option>
+                  <option value="Clothing / Jacket">Clothing / Jacket</option>
+                  <option value="Jewellery / Accessories">Jewellery / Accessories</option>
+                  <option value="Camera / Photo Equipment">Camera / Photo Equipment</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:1.25rem;">
+                <label class="form-label">Flight Number</label>
+                <input type="text" id="lf-flight" class="form-control" placeholder="e.g. SK-101" required>
+              </div>
+              <div class="form-group" style="margin-bottom:1.75rem;">
+                <label class="form-label">Detailed Description</label>
+                <textarea id="lf-description" class="form-control" rows="4" placeholder="Describe the item: colour, brand, distinguishing features, last seen location..." required style="resize:vertical;"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">
+                <i class="fas fa-paper-plane"></i> Submit Report
+              </button>
+            </form>
+          </div>
+
+          <!-- Quick Track -->
+          <div style="background:#f0f9ff; border:1px solid #bae6fd; border-radius:var(--radius-md); padding:1.5rem;">
+            <h4 style="margin-bottom:1rem; color:var(--primary-navy);">Quick Item Tracking</h4>
+            <div style="display:flex; gap:0.75rem;">
+              <input type="text" id="quick-track-input" class="form-control" placeholder="LF-2026-XXX" style="font-family:monospace; text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()">
+              <button class="btn btn-primary" onclick="LostFound.trackItem(document.getElementById('quick-track-input').value)">Track</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- My Reports -->
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <h3>My Filed Reports</h3>
+            <button class="btn btn-outline btn-sm" style="color:var(--primary-navy); border-color:var(--border-color);" onclick="LostFound.init()"><i class="fas fa-sync-alt"></i></button>
+          </div>
+          <div id="lostfound-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/notifications.js"></script>
+</body>
+</html>
